@@ -148,6 +148,9 @@ And the rest of what a taskbar owes you:
 
 - **One row, one order.** Pinned and running icons share it, and any icon drags anywhere. Pin to
   make a position stick.
+- **Your pins come with you.** The first run starts from what your Windows taskbar has pinned,
+  in its order, so applications you have pinned are there whether they are running or not.
+  Right-click the bar → **Add pins from the Windows taskbar** brings across any added since.
 - **Centred like Windows 11.** With the row centred, Start sits at the head of it rather than in
   the corner, and the Start menu opens centred to match.
 - **Real jump lists.** Right-click an icon for the application's own published tasks — "New private

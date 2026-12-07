@@ -124,6 +124,10 @@ internal partial class BarWindow : AppBarWindow
         _fullScreen = host.ShellManager.FullScreenHelper;
         Windows = host.ShellManager.Tasks.GroupedWindows;
 
+        // First run: start from what the Windows taskbar had pinned, not from nothing. With a bar
+        // per monitor the first bar writes the file and the rest load it. See WindowsTaskbarPins.
+        if (!Pins.HadFile) Pins.Import(WindowsTaskbarPins.Read());
+
         _tasks = new TaskbarModel(Windows, Pins);
 
         // A centred Start sits at the head of the row and moves as it grows. See OnSlotsChanged.
@@ -4069,6 +4073,19 @@ internal partial class BarWindow : AppBarWindow
             // was previously silent, which is the state this was found in.
             BringUpLog.Write(ex, $"failed to launch {slot.Key}");
         }
+    }
+
+    /// <summary>
+    /// Pins whatever the Windows taskbar has pinned that this bar does not, after what is here.
+    /// </summary>
+    /// <remarks>
+    /// The first run does this by itself. The menu item is for everyone who ran a version that did
+    /// not, and for pins added to the Windows taskbar since. Nothing already pinned moves.
+    /// </remarks>
+    private void OnImportWindowsPinsClick(object sender, RoutedEventArgs e)
+    {
+        int added = Pins.Import(WindowsTaskbarPins.Read());
+        BringUpLog.Write($"windows pins: {added} added from the menu");
     }
 
     private void OnSlotPinClick(object sender, RoutedEventArgs e)
